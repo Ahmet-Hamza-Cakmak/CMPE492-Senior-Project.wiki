@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+start
+:Read configuration and stage-specific seeds;
+:Generate bounded ground surface;
+:Generate selected layout topology in Python
+(BSP / corridors / loops / maze policies);
+:Construct walls on the ground;
+:Derive walkable regions, connectivity,
+semantic labels, and start/goal candidates;
+if (Population enabled?) then (yes)
+ :Sample static objects and dynamic-agent
+initial states / behavior parameters
+using Scenic or another population provider;
+endif
+:Validate geometry, selected reachability policy,
+start/goal clearance, and parameter bounds;
+if (Scenario accepted?) then (yes)
+ :Save concrete test case and provenance;
+ :Export scene and referenced assets;
+else (no)
+ :Record rejection reason;
+ :Retry within configured attempt limit
+or report generation failure;
+ stop
+endif
+if (Execute campaign?) then (yes)
+ while (Pending cases and no stop request?) is (yes)
+  :Load case, robot, controller, and specifications;
+  :Simulate and update controller and monitors
+while recording timestamped signals and verdicts;
+  :Finalize temporal verdicts and run status;
+  :Persist run artifacts and failure evidence;
+ endwhile (no)
+ :Aggregate metrics and expose results;
+endif
+stop
+@enduml

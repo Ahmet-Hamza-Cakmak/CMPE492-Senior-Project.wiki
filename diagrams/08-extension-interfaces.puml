@@ -1,0 +1,57 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+hide empty members
+interface LayoutGenerator {
+ +generate(settings, rng): LayoutDescription
+}
+class CorridorGenerator
+class LoopGenerator
+class RoomGenerator
+class MazeGenerator
+LayoutGenerator <|.. CorridorGenerator
+LayoutGenerator <|.. LoopGenerator
+LayoutGenerator <|.. RoomGenerator
+LayoutGenerator <|.. MazeGenerator
+class EnvironmentDescription {
+ terrain
+ wallSegments
+ walkableRegions
+ connectivity
+ semanticRegions
+ startAndGoal
+}
+class GenerationContext {
+ settings
+ stageSeeds
+ environment
+}
+interface GenerationStage {
+ +apply(context): void
+}
+class GroundStage
+class LayoutStage
+class PopulationStage
+class ValidationStage
+GenerationStage <|.. GroundStage
+GenerationStage <|.. LayoutStage
+GenerationStage <|.. PopulationStage
+GenerationStage <|.. ValidationStage
+LayoutStage --> LayoutGenerator
+GenerationContext *-- EnvironmentDescription
+GenerationStage --> GenerationContext
+interface RuntimeMonitor {
+ +reset(specification): void
+ +update(observation): VerdictUpdate
+ +finalize(reason): Verdict
+}
+class MonitorEngine {
+ +update(observation)
+ +finalize(reason)
+}
+MonitorEngine o-- "0..*" RuntimeMonitor
+note bottom of RuntimeMonitor
+Proposed interfaces describe target design,
+not necessarily current Python class names.
+end note
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+left to right direction
+actor "Test Engineer / Researcher" as Engineer
+actor "Controller Developer" as Developer
+rectangle "Robotic Navigation Testing Framework" {
+ usecase "View campaign summary" as Summary
+ usecase "Inspect violations and traces" as Inspect
+ usecase "Replay saved test case" as Replay
+ usecase "Compare controller versions" as Compare
+ usecase "Export results" as Export
+}
+Engineer --> Summary
+Engineer --> Inspect
+Engineer --> Replay
+Engineer --> Compare
+Engineer --> Export
+Developer --> Inspect
+Developer --> Replay
+Developer --> Compare
+@enduml

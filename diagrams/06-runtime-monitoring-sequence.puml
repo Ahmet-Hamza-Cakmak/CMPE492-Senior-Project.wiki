@@ -1,0 +1,40 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+actor "Test Engineer / Automation" as User
+participant "Campaign Service" as Campaign
+participant "Simulation Worker" as Worker
+participant "Controller Adapter" as Controller
+participant "MuJoCo Adapter" as Simulator
+participant "Monitor Engine" as Monitor
+database "Artifact Store" as Store
+User -> Campaign : execute(campaign)
+Campaign -> Store : load test case, versions, specifications
+Store --> Campaign : concrete configuration and artifacts
+Campaign -> Worker : start run(configuration)
+Worker -> Simulator : initialize scene and robot
+Worker -> Controller : reset(context)
+Worker -> Monitor : initialize(specifications, simulation clock)
+loop Until termination or cancellation
+ Worker -> Simulator : read current state
+ Simulator --> Worker : timestamped observation
+ Worker -> Controller : step(observation)
+ Controller --> Worker : actuator commands
+ Worker -> Simulator : apply commands and advance physics
+ Worker -> Simulator : read resulting state and contacts
+ Simulator --> Worker : timestamped observation
+ Worker -> Monitor : update(observation)
+ Monitor --> Worker : verdict updates and violation evidence
+ Worker -> Store : append trace and verdict updates
+end
+Worker -> Monitor : finalize(termination reason, final time)
+Monitor --> Worker : final verdicts (including inconclusive)
+Worker -> Controller : close()
+Worker -> Store : persist run status and metadata
+Worker --> Campaign : completed / failed / cancelled
+Campaign --> User : summary and artifact references
+note over Worker, Monitor
+Simulation time governs temporal properties.
+A violation is recorded, not silently rejected.
+end note
+@enduml

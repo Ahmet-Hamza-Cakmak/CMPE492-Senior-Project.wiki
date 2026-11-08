@@ -1,0 +1,43 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+top to bottom direction
+skinparam nodesep 30
+skinparam ranksep 35
+skinparam componentStyle rectangle
+component "CLI\ncli.py" as CLI
+component "GUI\nui/editor.py" as GUI
+package "Shared implementation" {
+ component "Scenario configuration and library\nscenarios/" as Scenarios
+ component "BSP + maze geometry\ndungeon.py / maze.py" as BSP
+ component "Population adapter + Scenic\npopulation.py" as Population
+ component "Scene generation pipeline\nsimulation/generation.py" as Generation
+ component "Experiment import + controllers\nexperiments/" as Packages
+ component "Static route planning\nnavigation/" as Navigation
+ component "Simulation worker\nsimulation/__main__.py" as Worker
+ component "Bundled robots and followers\nassets/" as Assets
+ component "MuJoCo execution\nsimulation/__init__.py" as Physics
+}
+artifact "Scenario JSON" as JSON
+artifact "Scene XML + assets" as XML
+CLI --> Scenarios
+GUI --> Scenarios
+Scenarios --> BSP
+Scenarios --> Population
+Scenarios --> JSON : save / load
+Population --> BSP : reads floor and route
+CLI --> Generation : export
+CLI --> Worker : launch
+GUI --> Worker : launch via QProcess
+Worker --> Packages
+Worker --> Generation
+Worker --> Assets
+Worker --> Physics
+Generation --> Scenarios
+Generation --> XML : export
+Assets --> Navigation : simple robot, supported flat layouts
+Navigation --> BSP
+Navigation --> Population : concrete obstacles
+Physics --> Packages : controller lifecycle
+Physics --> Assets
+@enduml

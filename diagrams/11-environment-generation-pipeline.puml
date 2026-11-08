@@ -1,0 +1,36 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+start
+:Read configuration and seeds;
+:Define terrain and generate layout geometry
+(corridors / loops / BSP / mazes);
+:Construct ground and walls;
+:Derive valid placement regions\nand protect task endpoints;
+if (Population requested?) then (yes)
+ :Sample static objects using Scenic;
+ note right
+ Current support: static boxes on all layouts.
+ Dynamic-agent population is planned.
+ end note
+else (no)
+endif
+:Validate geometry, clearance,\nand selected reachability conditions;
+if (Valid environment?) then (yes)
+ :Save concrete scenario and/or export scene;
+else (no)
+ :Report generation failure;
+ stop
+endif
+if (Run simulation?) then (yes)
+ :Load robot and controller;
+ :Execute physics and controller;
+ :Evaluate timestamped observations\nusing runtime monitors [planned];
+ note right
+ Behavioural violations are test outcomes.
+ They do not invalidate the generated scene.
+ end note
+else (no)
+endif
+stop
+@enduml

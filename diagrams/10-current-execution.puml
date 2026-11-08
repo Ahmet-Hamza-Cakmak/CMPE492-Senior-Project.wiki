@@ -1,0 +1,45 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+actor "Researcher" as User
+participant "CLI / GUI" as UI
+participant "Simulation worker" as Worker
+participant "Shared generation / import" as Build
+participant "Managed controller" as Controller
+participant "MuJoCo + viewer" as Physics
+User -> UI : select source and configure launch
+UI -> UI : validate compatible settings
+UI -> Worker : launch with scenario or package / scene
+Worker -> Build : construct or load model
+Build --> Worker : model and execution context
+alt Controller enabled
+ Worker -> Controller : reset(model, data, context)
+ opt Simple robot with A* dungeon navigation
+  Controller -> Controller : plan route through static free space
+ end
+end
+Worker -> Physics : open viewer
+loop While viewer is running
+ opt Simulation reset detected
+  Worker -> Controller : reset(model, data, context)
+ end
+ opt Controller enabled
+  Worker -> Controller : step(model, data, context)
+  Controller -> Physics : write actuator controls
+ end
+ Worker -> Physics : advance physics one timestep
+ opt Viewer update due
+  Worker -> Physics : sync viewer
+ end
+ Worker -> Worker : pace using playback multiplier
+end
+opt Controller enabled
+ Worker -> Controller : close()
+end
+Worker --> UI : exit status / errors
+note over Worker, Controller
+This shows the managed execution path.
+Standalone assignment packages run their own entry point.
+Controller cleanup also runs on execution errors.
+end note
+@enduml
