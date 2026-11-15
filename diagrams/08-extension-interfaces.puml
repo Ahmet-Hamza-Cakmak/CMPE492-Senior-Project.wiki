@@ -51,6 +51,8 @@ class MonitorEngine {
 }
 MonitorEngine o-- "0..*" RuntimeMonitor
 note bottom of RuntimeMonitor
+Task-level deadlines and finalization wrap
+engine outputs to produce task statuses.
 Proposed interfaces describe target design,
 not necessarily current Python class names.
 end note

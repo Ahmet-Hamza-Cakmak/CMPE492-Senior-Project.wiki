@@ -6,8 +6,8 @@ start
 :Define terrain and generate layout geometry
 (corridors / loops / BSP / mazes);
 :Construct ground and walls;
-:Derive valid placement regions\nand protect task endpoints;
 if (Population requested?) then (yes)
+ :Derive placement regions and protect mission anchors;
  :Sample static objects using Scenic;
  note right
  Current support: static boxes on all layouts.
@@ -17,7 +17,10 @@ else (no)
 endif
 :Validate geometry, clearance,\nand selected reachability conditions;
 if (Valid environment?) then (yes)
- :Save concrete scenario and/or export scene;
+ :Make generated scenario available;
+ if (User requests save / export?) then (yes)
+  :Write scenario JSON or scene XML;
+ endif
 else (no)
  :Report generation failure;
  stop

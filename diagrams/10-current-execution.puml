@@ -14,13 +14,13 @@ Worker -> Build : construct or load model
 Build --> Worker : model and execution context
 alt Controller enabled
  Worker -> Controller : reset(model, data, context)
- opt Simple robot with A* dungeon navigation
+ opt Simple robot with A* on supported flat layouts
   Controller -> Controller : plan route through static free space
  end
 end
 Worker -> Physics : open viewer
 loop While viewer is running
- opt Simulation reset detected
+ opt Controller enabled and simulation reset detected
   Worker -> Controller : reset(model, data, context)
  end
  opt Controller enabled
@@ -39,7 +39,7 @@ end
 Worker --> UI : exit status / errors
 note over Worker, Controller
 This shows the managed execution path.
-Standalone assignment packages run their own entry point.
+Full ZIP entry-point scripts manage their own simulation loop.
 Controller cleanup also runs on execution errors.
 end note
 @enduml

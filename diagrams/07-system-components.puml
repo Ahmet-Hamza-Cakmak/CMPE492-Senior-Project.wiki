@@ -9,7 +9,7 @@ package "User Interfaces" {
 package "Application Services" {
  [Scenario Service] as Scenario
  [Campaign Service] as Campaign
- [Analysis / Replay Service] as Analysis
+ [Results Service] as Analysis
 }
 package "Generation" {
  [Ground Generator] as Ground
@@ -25,7 +25,7 @@ package "Execution" {
  [MuJoCo Adapter] as Physics
  [Runtime Monitor Engine] as Monitors
 }
-database "Artifact Repository" as Store
+artifact "User-requested scenario files" as Files
 [CLI] --> Scenario
 [CLI] --> Campaign
 [CLI] --> Analysis
@@ -42,16 +42,22 @@ Scenario --> Validator
 Scenario --> Exporter
 Validator --> Environment
 Exporter --> Environment
-Scenario --> Store
+Scenario --> Files : explicit save / export
 Campaign --> Worker
 Worker --> Controllers
 Worker --> Physics
 Worker --> Monitors
-Worker --> Store
-Analysis --> Store
-Analysis --> Campaign : replay saved cases
+Worker --> Analysis : status / verdicts
+Campaign --> Analysis : aggregate outcomes
+Analysis --> [CLI] : present results
+Analysis --> [GUI] : present results
 note bottom of Population
 Scenic samples placements and behavior parameters.
-It does not implement maze-generation algorithms.
+This project uses Python for maze topology.
+Scenic is not restricted to object population.
+end note
+note bottom of Monitors
+Target architecture: dynamic-agent execution,
+monitoring and campaign services are planned.
 end note
 @enduml

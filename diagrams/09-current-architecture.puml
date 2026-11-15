@@ -7,7 +7,7 @@ skinparam ranksep 35
 skinparam componentStyle rectangle
 component "CLI\ncli.py" as CLI
 component "GUI\nui/editor.py" as GUI
-package "Shared implementation" {
+package "NavProbe implementation (src/navprobe/)" {
  component "Scenario configuration and library\nscenarios/" as Scenarios
  component "BSP + maze geometry\ndungeon.py / maze.py" as BSP
  component "Population adapter + Scenic\npopulation.py" as Population

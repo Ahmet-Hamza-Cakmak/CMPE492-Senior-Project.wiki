@@ -2,77 +2,52 @@
 skinparam shadowing false
 skinparam monochrome true
 hide circle
-entity "ScenarioSpecification" as Specification {
- * specification_id : identifier
- --
+entity "ScenarioConfiguration" as Configuration {
  terrain_settings
- layout_algorithm_and_parameters
+ layout_parameters
  population_rules
- seed_bundle
+ stage_seeds
 }
-entity "TestCase" as Case {
- * test_case_id : identifier
- --
- sampled_configuration
- start_and_goal
- artifact_references
+entity "GeneratedScenario" as Scenario {
+ concrete_geometry
+ object_placements
+ mission_inputs
 }
 entity "Campaign" {
- * campaign_id : identifier
- --
- execution_policy
- metric_configuration
+ execution_limits
+ continuation_policy
 }
-entity "Run" {
- * run_id : identifier
- --
+entity "ExecutionState" as Execution {
  status
- simulator_settings_and_version
- controller_version
- start_time
+ simulation_time
+ simulator_settings
 }
-entity "ControllerArtifact" as Controller {
- * controller_id : identifier
- --
- version_or_digest
- model_reference
- configuration
+entity "RobotControllerInput" as Controller {
+ model
+ controller
+ settings
 }
-entity "SpecificationVersion" as Property {
- * specification_version_id : identifier
- --
- property_type
+entity "MonitoringSpecification" as Specification {
+ property
  parameters_and_units
  evaluation_semantics
 }
-entity "RunSpecification" as Binding {
- * run_id : identifier
- * specification_version_id : identifier
-}
-entity "Verdict" {
- * verdict_id : identifier
- --
+entity "VerdictUpdate" as Verdict {
  state
  simulation_timestamp
- evidence_reference
+ supporting_observations
 }
-entity "TraceArtifact" as Trace {
- * artifact_id : identifier
- --
- location
- digest
- signal_schema
-}
-Specification ||--o{ Case : generates
-Case ||--o{ Run : replayed_in
-Campaign ||--o{ Run : contains
-Controller ||--o{ Run : executed_by
-Run ||--o{ Binding : configures
-Property ||--o{ Binding : selected_as
-Binding ||--o{ Verdict : produces
-Run ||--o{ Trace : records
-note bottom of Run
-Logical persistence model; a relational database
-is not required. Replay creates a new Run.
+entity "User-requested scenario\nJSON / XML export" as Export
+Configuration ||--o{ Scenario : generates
+Scenario ||--o{ Execution : supplied_to
+Campaign ||--o{ Execution : coordinates
+Controller ||--o{ Execution : controls
+Execution }o--o{ Specification : evaluates
+Specification ||--o{ Verdict : produces
+Execution ||--o{ Verdict : reports
+Scenario --> Export : explicit save / export
+note bottom of Execution
+Logical runtime information, not an archival schema.
+Execution does not automatically save scenarios.
 end note
 @enduml

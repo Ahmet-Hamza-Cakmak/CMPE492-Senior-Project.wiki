@@ -12,7 +12,7 @@ rectangle "Robotic Navigation Testing Framework" {
  usecase "Execute campaign" as Campaign
  usecase "Execute test case" as Execute
  usecase "Monitor specifications" as Monitor
- usecase "Record execution and verdicts" as Record
+ usecase "Report status and verdicts" as Record
  usecase "Stop campaign" as Stop
 }
 Engineer --> Select

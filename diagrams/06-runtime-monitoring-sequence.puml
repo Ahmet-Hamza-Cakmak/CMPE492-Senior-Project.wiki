@@ -6,35 +6,38 @@ participant "Campaign Service" as Campaign
 participant "Simulation Worker" as Worker
 participant "Controller Adapter" as Controller
 participant "MuJoCo Adapter" as Simulator
-participant "Monitor Engine" as Monitor
-database "Artifact Store" as Store
-User -> Campaign : execute(campaign)
-Campaign -> Store : load test case, versions, specifications
-Store --> Campaign : concrete configuration and artifacts
-Campaign -> Worker : start run(configuration)
+participant "Monitor Adapter + Task Status" as Monitor
+participant "Results Reporter" as Results
+User -> Campaign : execute(supplied inputs, settings)
+Campaign -> Worker : start(scenario, robot, controller, properties)
 Worker -> Simulator : initialize scene and robot
 Worker -> Controller : reset(context)
 Worker -> Monitor : initialize(specifications, simulation clock)
 loop Until termination or cancellation
  Worker -> Simulator : read current state
- Simulator --> Worker : timestamped observation
- Worker -> Controller : step(observation)
+ Simulator --> Worker : timestamped state
+ Worker -> Controller : step(permitted observation)
  Controller --> Worker : actuator commands
  Worker -> Simulator : apply commands and advance physics
  Worker -> Simulator : read resulting state and contacts
- Simulator --> Worker : timestamped observation
+ Simulator --> Worker : timestamped state
  Worker -> Monitor : update(observation)
- Monitor --> Worker : verdict updates and violation evidence
- Worker -> Store : append trace and verdict updates
+ Monitor --> Worker : verdict updates and violation context
+ Worker -> Results : report status and verdicts
 end
 Worker -> Monitor : finalize(termination reason, final time)
-Monitor --> Worker : final verdicts (including inconclusive)
+Monitor --> Worker : property outputs and final task statuses
 Worker -> Controller : close()
-Worker -> Store : persist run status and metadata
-Worker --> Campaign : completed / failed / cancelled
-Campaign --> User : summary and artifact references
-note over Worker, Monitor
+Worker --> Campaign : outcome
+Campaign -> Results : aggregate outcomes
+Results --> User : summary and available observations
+opt User explicitly requests result export
+ User -> Results : export summary
+end
+note over Campaign, Results
+Execution does not archive scenario/controller inputs.
 Simulation time governs temporal properties.
-A violation is recorded, not silently rejected.
+Target integration: task deadlines wrap LoomRV outputs.
+Standalone scripts require an observation interface.
 end note
 @enduml

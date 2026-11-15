@@ -1,140 +1,168 @@
 # Diagrams
 
-These diagrams come from the project report. Each entry identifies whether it describes current implementation, conceptual design, or intended scope. Target diagrams include capabilities that are not implemented yet; see [Requirements](Requirements).
+These sources follow the current report. File prefixes are stable identifiers, **not report figure numbers**. Supporting views 04, 06, and 07 are not currently embedded as figures in the report. Target diagrams do not imply completed implementation.
 
-Rendered images are embedded below. Each diagram also has a downloadable PlantUML source for local editing and rendering.
+See [Requirements](Requirements), [Use Cases](Use-Cases), and [Design](Design) for scope and interpretation.
 
 ## Index
 
-- [Generation use cases](#01-use-cases-generation) — Target scope
-- [Execution use cases](#02-use-cases-execution) — Target scope
-- [Analysis use cases](#03-use-cases-analysis) — Target scope
-- [Logical information model](#04-information-structure) — Conceptual design
-- [Generation and campaign activity](#05-generation-and-campaign-activity) — Target workflow
-- [Simulation and monitoring sequence](#06-runtime-monitoring-sequence) — Proposed integration
-- [System components](#07-system-components) — Target architecture
-- [Extension interfaces](#08-extension-interfaces) — Conceptual contracts
-- [Implemented architecture](#09-current-architecture) — Current implementation
-- [Managed execution lifecycle](#10-current-execution) — Current implementation
-- [Environment-generation pipeline](#11-environment-generation-pipeline) — Mixed current/target workflow
-- [Maze-generation workflow](#12-maze-generation) — Current implementation
+- [Generation use cases](#01-use-cases-generation)
+- [Execution use cases](#02-use-cases-execution)
+- [Results and violation inspection](#03-use-cases-analysis)
+- [Logical information model](#04-information-structure)
+- [Generation and campaign activity](#05-generation-and-campaign-activity)
+- [Simulation and monitoring sequence](#06-runtime-monitoring-sequence)
+- [System components](#07-system-components)
+- [Extension interfaces](#08-extension-interfaces)
+- [Implemented architecture](#09-current-architecture)
+- [Managed execution lifecycle](#10-current-execution)
+- [Environment-generation pipeline](#11-environment-generation-pipeline)
+- [Maze-generation workflow](#12-maze-generation)
 
 <a id="01-use-cases-generation"></a>
 
 ## Generation use cases
 
-**Status:** Target scope. Configure, generate, validate, preview, and save scenarios.
+Target scope; configure, generate, validate, preview, and optionally save/export.
 
-![Generation use cases](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/01-use-cases-generation.png)
+![Generation use cases — 01-use-cases-generation](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/01-use-cases-generation.png)
 
-[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/01-use-cases-generation.puml) · [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/01-use-cases-generation.png)
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/01-use-cases-generation.png)
+
+[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/01-use-cases-generation.puml)
 
 <a id="02-use-cases-execution"></a>
 
 ## Execution use cases
 
-**Status:** Target scope. Execute campaigns with controllers, monitoring, and recording.
+Target scope; campaigns, monitored execution, and status/verdict reporting.
 
-![Execution use cases](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/02-use-cases-execution.png)
+![Execution use cases — 02-use-cases-execution](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/02-use-cases-execution.png)
 
-[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/02-use-cases-execution.puml) · [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/02-use-cases-execution.png)
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/02-use-cases-execution.png)
+
+[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/02-use-cases-execution.puml)
 
 <a id="03-use-cases-analysis"></a>
 
-## Analysis use cases
+## Results and violation inspection
 
-**Status:** Target scope. Inspect results, replay failures, and compare controllers.
+Target scope; summaries, violation inspection, comparisons, and optional result export. No historical replay.
 
-![Analysis use cases](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/03-use-cases-analysis.png)
+![Results and violation inspection — 03-use-cases-analysis](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/03-use-cases-analysis.png)
 
-[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/03-use-cases-analysis.puml) · [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/03-use-cases-analysis.png)
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/03-use-cases-analysis.png)
+
+[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/03-use-cases-analysis.puml)
 
 <a id="04-information-structure"></a>
 
 ## Logical information model
 
-**Status:** Conceptual design. Relationships between specifications, cases, runs, properties, and artifacts; this does not require a database.
+Supporting conceptual view; runtime information and user-requested exports, not an archival schema.
 
-![Logical information model](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/04-information-structure.png)
+![Logical information model — 04-information-structure](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/04-information-structure.png)
 
-[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/04-information-structure.puml) · [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/04-information-structure.png)
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/04-information-structure.png)
+
+[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/04-information-structure.puml)
 
 <a id="05-generation-and-campaign-activity"></a>
 
 ## Generation and campaign activity
 
-**Status:** Target workflow. Generation through execution, including proposed dynamic agents and campaigns.
+Target workflow; two panels used together as Figure 6.4 in the report. Dynamic agents, monitors, and campaign coordination remain planned.
 
-![Generation and campaign activity](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-generation-and-campaign-activity.png)
+![Generation and campaign activity — 05-generation-activity](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-generation-activity.png)
 
-[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-generation-and-campaign-activity.puml) · [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-generation-and-campaign-activity.png)
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-generation-activity.png)
+
+![Generation and campaign activity — 05-campaign-activity](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-campaign-activity.png)
+
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-campaign-activity.png)
+
+[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-generation-and-campaign-activity.puml)
 
 <a id="06-runtime-monitoring-sequence"></a>
 
 ## Simulation and monitoring sequence
 
-**Status:** Proposed integration. Controller/physics updates, monitor observations, and retained results.
+Supporting proposed integration; LoomRV property outputs plus task-status handling. Standalone scripts require an observation interface.
 
-![Simulation and monitoring sequence](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/06-runtime-monitoring-sequence.png)
+![Simulation and monitoring sequence — 06-runtime-monitoring-sequence](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/06-runtime-monitoring-sequence.png)
 
-[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/06-runtime-monitoring-sequence.puml) · [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/06-runtime-monitoring-sequence.png)
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/06-runtime-monitoring-sequence.png)
+
+[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/06-runtime-monitoring-sequence.puml)
 
 <a id="07-system-components"></a>
 
 ## System components
 
-**Status:** Target architecture. Interfaces, application services, generation, execution, monitoring, and storage.
+Supporting target architecture; monitoring, dynamic execution, and campaign services remain planned.
 
-![System components](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/07-system-components.png)
+![System components — 07-system-components](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/07-system-components.png)
 
-[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/07-system-components.puml) · [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/07-system-components.png)
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/07-system-components.png)
+
+[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/07-system-components.puml)
 
 <a id="08-extension-interfaces"></a>
 
 ## Extension interfaces
 
-**Status:** Conceptual contracts. Possible generator and monitor interfaces; these are not an exact transcription of current Python signatures.
+Conceptual contracts, not exact current Python classes or signatures.
 
-![Extension interfaces](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/08-extension-interfaces.png)
+![Extension interfaces — 08-extension-interfaces](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/08-extension-interfaces.png)
 
-[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/08-extension-interfaces.puml) · [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/08-extension-interfaces.png)
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/08-extension-interfaces.png)
+
+[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/08-extension-interfaces.puml)
 
 <a id="09-current-architecture"></a>
 
 ## Implemented architecture
 
-**Status:** Current implementation. Existing CLI, GUI, generation, navigation, import, and simulation modules.
+Current development implementation; shared CLI/GUI modules under navprobe.
 
-![Implemented architecture](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/09-current-architecture.png)
+![Implemented architecture — 09-current-architecture](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/09-current-architecture.png)
 
-[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/09-current-architecture.puml) · [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/09-current-architecture.png)
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/09-current-architecture.png)
+
+[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/09-current-architecture.puml)
 
 <a id="10-current-execution"></a>
 
 ## Managed execution lifecycle
 
-**Status:** Current implementation. Initialization, controller steps, physics, viewer timing, and cleanup for managed controllers; standalone packages own their execution loops.
+Current managed controller/physics lifecycle. Standalone Full ZIP entry points own their loops.
 
-![Managed execution lifecycle](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/10-current-execution.png)
+![Managed execution lifecycle — 10-current-execution](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/10-current-execution.png)
 
-[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/10-current-execution.puml) · [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/10-current-execution.png)
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/10-current-execution.png)
+
+[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/10-current-execution.puml)
 
 <a id="11-environment-generation-pipeline"></a>
 
 ## Environment-generation pipeline
 
-**Status:** Mixed current/target workflow. Static generation is implemented; dynamic population and runtime monitoring shown in the wider workflow are planned.
+Mixed current/planned workflow; static population is implemented, dynamic agents and monitoring remain planned.
 
-![Environment-generation pipeline](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/11-environment-generation-pipeline.png)
+![Environment-generation pipeline — 11-environment-generation-pipeline](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/11-environment-generation-pipeline.png)
 
-[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/11-environment-generation-pipeline.puml) · [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/11-environment-generation-pipeline.png)
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/11-environment-generation-pipeline.png)
+
+[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/11-environment-generation-pipeline.puml)
 
 <a id="12-maze-generation"></a>
 
 ## Maze-generation workflow
 
-**Status:** Current implementation. DFS, frontier-edge Prim, Growing Tree, optional extra connections, and geometry conversion.
+Current implementation; DFS, frontier-edge Prim, Growing Tree, extra connections, and geometry conversion.
 
-![Maze-generation workflow](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/12-maze-generation.png)
+![Maze-generation workflow — 12-maze-generation](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/12-maze-generation.png)
 
-[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/12-maze-generation.puml) · [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/12-maze-generation.png)
+[Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/12-maze-generation.png)
+
+[PlantUML source](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/12-maze-generation.puml)
