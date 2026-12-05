@@ -1,40 +1,27 @@
 @startuml 05-generation-activity
-skinparam shadowing false
 skinparam monochrome true
 start
-:Read configuration and independent stage seeds;
-repeat
- :Generate terrain/layout context and optional population;
- :Check geometry, clearance and selected reachability policy;
-repeat while (Rejected and attempts remain?) is (yes) not (no)
+:Configure layout, seeds and populations;
+:Generate geometry;
+:Sample and validate objects;
 if (Accepted?) then (yes)
- :Make concrete scenario available;
+ :Preview / explicit export / run;
 else (no)
  :Report generation failure;
- stop
-endif
-if (User requests save / export?) then (yes)
- :Write scenario JSON or XML and required assets;
 endif
 stop
 @enduml
 @startuml 05-campaign-activity
-skinparam shadowing false
 skinparam monochrome true
 start
-if (Run monitored campaign?) then (yes)
- while (Inputs remain and policy permits continuation?) is (yes)
-  :Initialize next input, robot,
-controller and monitors;
-  :Run until completion, limit,
-error or cancellation;
-  :Finalize outcome and apply
-stop/continue policy;
- endwhile (no)
- :Present aggregate results;
- if (User requests result export?) then (yes)
-  :Export summary;
- endif
-endif
+:Caller selects a test configuration;
+:Start managed session;
+:Advance dynamic motion, controller and physics;
+:Collect collision / goal / timing measurements;
+:Stop or close and inspect final status;
 stop
+note right
+Current single-run activity.
+General campaign orchestration remains future work.
+end note
 @enduml

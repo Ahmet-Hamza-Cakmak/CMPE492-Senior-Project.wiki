@@ -2,27 +2,24 @@
 skinparam shadowing false
 skinparam monochrome true
 left to right direction
-actor "Test Engineer / Researcher" as Engineer
-actor "Controller Developer" as Developer
-actor "Automation System" as Automation
-rectangle "Robotic Navigation Testing Framework" {
- usecase "Select robot and controller" as Select
- usecase "Define monitored specifications" as Define
- usecase "Configure campaign" as Configure
- usecase "Execute campaign" as Campaign
- usecase "Execute test case" as Execute
- usecase "Monitor specifications" as Monitor
- usecase "Report status and verdicts" as Record
- usecase "Stop campaign" as Stop
+actor Researcher
+actor "Python automation" as API
+rectangle NavProbe {
+ usecase "Built-in robot + generated scenario" as B
+ usecase "Imported robot/controller + generated scenario" as I
+ usecase "Full ZIP testing" as Z
+ usecase "Managed run + live measurements" as M
+ usecase "Stop / restart" as S
 }
-Engineer --> Select
-Developer --> Select
-Engineer --> Define
-Engineer --> Configure
-Engineer --> Campaign
-Automation --> Campaign
-Engineer --> Stop
-Campaign ..> Execute : <<include>>
-Execute ..> Monitor : <<include>>
-Execute ..> Record : <<include>>
+Researcher --> B
+Researcher --> I
+Researcher --> Z
+Researcher --> S
+API --> M
+B --> M
+I --> M
+note bottom of Z
+Standalone scripts own their loops.
+Observation integration is required for framework measurements.
+end note
 @enduml

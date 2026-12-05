@@ -1,16 +1,30 @@
 # NavProbe
 
-NavProbe is an installable Python package for randomized test-case generation and simulation-based testing of mobile robot navigation. Python generates environment layouts, Scenic samples constrained static-object placements, and MuJoCo runs supplied or bundled robots and controllers. CLI and GUI provide access to existing operations; a public Python API exposes some operations, with broader library coverage planned.
+NavProbe is a Python package for randomized environment generation and simulation-based testing of mobile robot navigation. Its library API, CLI and optional GUI use shared services. Python creates layout geometry, Scenic samples constrained populations, and MuJoCo executes robot controllers and obstacle motion.
 
-Current support includes corridors, circular/figure-eight loops, BSP dungeons with rectangular or circular rooms, DFS/Prim/Growing Tree mazes, static boxes, previews, manual scenario JSON saving/loading, environment XML export, and built-in or imported experiments. Dynamic obstacles, LoomRV runtime monitoring, campaigns, and comparative reporting remain planned. Simulated sensors are a longer-term extension beyond the December milestone.
+## Current development capabilities
 
-The objective is to **test robot behaviour, including failures**, rather than develop navigation algorithms or guarantee collision-free control. Automatic test-case archiving, provenance management, and historical replay are outside scope; manual exports remain available.
+- Corridors, circle/figure-eight loops, BSP dungeons with rectangular/circular rooms, and DFS/Prim/Growing Tree mazes.
+- Static boxes and dynamic cylinders: bouncing, uncertain go/stop phases, or independently sampled mixed motion types.
+- Robot footprint inference with a configurable margin or manual override; planar placement/reachability validation.
+- TOML configuration as the documented CLI/library default; optional TOML import in the GUI.
+- Headless Python simulation sessions, CLI execution, GUI editing, and MuJoCo viewing.
+- Built-in simple, Google and TIAGo robots. The additional `tiago_predictive_robot` uses sensor-based obstacle tracking and predictive DWA; the original `tiago_robot` remains available.
+- Per-run collision occurrence/counts, goal arrival and simulation arrival time, plus live position, yaw, speed and acceleration telemetry.
+- User-requested scenario saving/loading and environment XML export without launching simulation.
 
-- [Requirements](Requirements) — target capabilities and scope.
-- [Use Cases](Use-Cases) — generation, execution, and violation inspection.
-- [Design](Design) — pipeline, interfaces, assumptions, and planned extensions.
-- [Diagrams](Diagrams) — current and conceptual views, with editable PlantUML sources.
-- [Related Work](Related-Work) — literature reviewed in Chapter 3.
-- [Source code](https://github.com/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project) · [PyPI](https://pypi.org/project/navprobe/)
+The purpose is to **test robot behaviour, including collisions and failure to arrive**. Successful navigation is not guaranteed. Monitoring measures outcomes; advanced temporal-logic monitoring and LoomRV integration are outside the agreed implementation scope. Runs have no application-enforced time limit.
 
-This wiki follows the current report draft. Implementation descriptions refer to that draft's development state; an older published PyPI release may expose fewer capabilities.
+## Start here
+
+- [Getting Started](Getting-Started): installation, configurable TOML examples, CLI/library/GUI use.
+- [Requirements](Requirements): numbered report requirements with current scope notes.
+- [Use Cases](Use-Cases): generation, execution and outcome inspection.
+- [Design](Design): shared services, pipeline, obstacle observations and monitoring conventions.
+- [Diagrams](Diagrams): current views and explicitly marked future concepts, with PlantUML sources.
+- [Testing](Testing): test levels, measured coverage, remaining acceptance work and CI/CD.
+- [Related Work](Related-Work): literature context; reviewing a method does not imply implementation.
+
+[Source code](https://github.com/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project) · [PyPI](https://pypi.org/project/navprobe/)
+
+Updated for the development checkout on **5 December 2026**. Recent work on the `testing` branch, including the predictive TIAGo example, may not yet be committed/published. Wiki availability does not imply a matching PyPI release. Automatic test-case archives, provenance stores and historical replay are outside scope.

@@ -1,53 +1,32 @@
 @startuml
 skinparam shadowing false
 skinparam monochrome true
-hide circle
-entity "ScenarioConfiguration" as Configuration {
- terrain_settings
- layout_parameters
- population_rules
- stage_seeds
+class Scenario {
+ layout / terrain / seeds
+ concrete static objects
+ concrete dynamic objects
 }
-entity "GeneratedScenario" as Scenario {
- concrete_geometry
- object_placements
- mission_inputs
+class SimulationSession {
+ step / reset / close
+ observation
+ results
 }
-entity "Campaign" {
- execution_limits
- continuation_policy
+class WorldObservation {
+ timestamp
+ current agent poses / velocities
 }
-entity "ExecutionState" as Execution {
- status
- simulation_time
- simulator_settings
+class MonitoringSnapshot {
+ elapsed simulation time
+ collision count
+ goal arrival / arrival time
+ robot pose / speed / acceleration
+ execution status
 }
-entity "RobotControllerInput" as Controller {
- model
- controller
- settings
-}
-entity "MonitoringSpecification" as Specification {
- property
- parameters_and_units
- evaluation_semantics
-}
-entity "VerdictUpdate" as Verdict {
- state
- simulation_timestamp
- supporting_observations
-}
-entity "User-requested scenario\nJSON / XML export" as Export
-Configuration ||--o{ Scenario : generates
-Scenario ||--o{ Execution : supplied_to
-Campaign ||--o{ Execution : coordinates
-Controller ||--o{ Execution : controls
-Execution }o--o{ Specification : evaluates
-Specification ||--o{ Verdict : produces
-Execution ||--o{ Verdict : reports
-Scenario --> Export : explicit save / export
-note bottom of Execution
-Logical runtime information, not an archival schema.
-Execution does not automatically save scenarios.
+Scenario --> SimulationSession
+SimulationSession --> WorldObservation
+SimulationSession --> MonitoringSnapshot
+note bottom of WorldObservation
+No dynamic-controller policy or future path.
+Managed MuJoCo access is not a security sandbox.
 end note
 @enduml

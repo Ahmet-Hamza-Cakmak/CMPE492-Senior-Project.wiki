@@ -2,38 +2,22 @@
 skinparam shadowing false
 skinparam monochrome true
 start
-:Read configuration and seeds;
-:Define terrain and generate layout geometry
-(corridors / loops / BSP / mazes);
-:Construct ground and walls;
-if (Population requested?) then (yes)
- :Derive placement regions and protect mission anchors;
- :Sample static objects using Scenic;
- note right
- Current support: static boxes on all layouts.
- Dynamic-agent population is planned.
- end note
-else (no)
+:Read configuration and stage seeds;
+:Derive layout / floor / walls / mission geometry;
+:Infer or override planar robot footprint;
+:Build ground;
+:Build wall structures;
+if (Static population requested?) then (yes)
+ :Sample and validate static boxes;
 endif
-:Validate geometry, clearance,\nand selected reachability conditions;
-if (Valid environment?) then (yes)
- :Make generated scenario available;
- if (User requests save / export?) then (yes)
-  :Write scenario JSON or scene XML;
- endif
-else (no)
- :Report generation failure;
- stop
+if (Dynamic population requested?) then (yes)
+ :Sample initial dynamic positions and motion types;
 endif
-if (Run simulation?) then (yes)
- :Load robot and controller;
- :Execute physics and controller;
- :Evaluate timestamped observations\nusing runtime monitors [planned];
- note right
- Behavioural violations are test outcomes.
- They do not invalidate the generated scene.
- end note
-else (no)
-endif
+:Build lighting and assemble scene;
+:Preview, explicit export or execute on request;
 stop
+note right
+Sampling failures are generation errors.
+Planar checks do not guarantee controller success.
+end note
 @enduml

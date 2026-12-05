@@ -2,22 +2,19 @@
 skinparam shadowing false
 skinparam monochrome true
 left to right direction
-actor "Test Engineer / Researcher" as Engineer
-actor "Controller Developer" as Developer
-rectangle "Robotic Navigation Testing Framework" {
- usecase "View test / campaign summary" as Summary
- usecase "Inspect violations and\navailable observations" as Inspect
- usecase "Compare controller outcomes" as Compare
- usecase "Export results on request" as Export
+actor Researcher
+rectangle NavProbe {
+ usecase "Inspect collision occurrence / count" as C
+ usecase "Inspect goal arrival / simulation time" as G
+ usecase "Inspect live robot telemetry" as T
+ usecase "Distinguish error / interrupted / closed" as E
 }
-Engineer --> Summary
-Engineer --> Inspect
-Engineer --> Compare
-Engineer --> Export
-Developer --> Inspect
-Developer --> Compare
-note bottom of Summary
-Results reporting does not imply automatic
-scenario archiving or historical replay.
+Researcher --> C
+Researcher --> G
+Researcher --> T
+Researcher --> E
+note bottom of G
+Arrival and collisions are independent.
+Unknown goals have unavailable measurements.
 end note
 @enduml

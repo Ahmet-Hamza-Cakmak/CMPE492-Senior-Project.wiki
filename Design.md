@@ -1,57 +1,46 @@
 # Design
 
-Based on Chapters 4 and 6. Current implementation and proposed extensions are distinguished below.
+## Shared library services
 
-## Environment-generation pipeline
+The public `navprobe` API exposes configuration, generation, explicit persistence, preparation and execution. CLI and GUI delegate to shared services rather than maintaining separate generation implementations. Importing the core library starts no prompt, window or simulation. TOML is the documented CLI/library default; programmatic options remain supported and GUI import is optional.
 
-Python first derives layout geometry. Ground and wall construction use this geometry; optional Scenic population uses the fixed layout's placement regions. Accepted samples become ordinary Python records used by validation, previews, and MuJoCo scene generation.
+## Pipelined environment generation
 
-The implemented scene-building stages are **ground → walls → static objects → lighting**, using a shared generation context. This scene-building sequence differs from the logical generation workflow, in which layout information is derived beforehand. Dynamic-agent population and runtime monitoring are planned additions.
+Layout geometry is derived first. Scene construction then applies **ground → walls → static population → dynamic population → lighting**. Concrete population records support validation, preview and MuJoCo construction independently of Scenic's internal object classes.
 
-- Corridors and circle/figure-eight loops support their documented terrain options.
-- BSP dungeons support rectangular or circular rooms and connecting passages.
-- Mazes use randomized DFS, frontier-edge Prim, or configurable Growing Tree. Optional extra connections add cycles to the base spanning tree. A farthest cell from the origin supplies the goal and a shortest cell-graph reference route.
-- Dungeons and mazes currently require flat ground.
-- Scenic population is shared across all generated layouts. Using Python for topology is a project choice, not a Scenic language limitation.
+Corridors and loops support their documented terrain modes. BSP dungeons and DFS/Prim/Growing Tree mazes use flat terrain. Scenic samples populations within generated geometry; Python owns topology and runtime execution. Layout, population and terrain seeds have distinct roles.
 
-[Pipeline diagram](Diagrams#11-environment-generation-pipeline) · [Maze workflow](Diagrams#12-maze-generation)
+Robot footprint inference estimates a conservative planar radius from collision geometry, with a configurable margin and manual override. It is not a complete analysis of articulation or dynamics. Static placement reachability uses its configured radius; a planner can request more clearance and consequently reject a generated scene. Users may need wider passages or different clutter settings. Connectivity is not a guarantee of successful navigation.
 
-## Static placement and validation
+## Static and dynamic populations
 
-Scenic samples box positions, dimensions, and orientations. Concrete records include position, dimensions, and yaw (rotation around the vertical axis, in radians). These records do not depend on Scenic object classes, so saved placements can be validated and loaded without resampling.
+Static boxes use constrained placement with the documented navigation or clear-route policy. Dynamic cylinders support bouncing and go/stop motion. Go and stop durations are sampled at runtime within configured bounds. Mixed mode independently assigns types with equal probability: total count is controlled, exact red/green counts are not guaranteed. Bouncing agents are red; go/stop agents are green.
 
-The `navigation` placement policy permits detours while checking that mission anchors remain connected after accounting for the configured circular footprint. Closed loops use four quarter-lap anchors. The `clear-route` policy protects a band around the reference route and dungeon connecting passages instead of invoking that connectivity callback. Scenes without static population do not universally undergo this footprint-based connectivity check.
+Dynamic movement is kinematic and bounces at geometry or actual robot contact. Small configured angle/speed variation changes reflected movement. Inflated protective robot bounces are not used to hide collisions. Kinematic interaction is not a full momentum/restitution model.
 
-The **default assumed robot radius is 0.3 m**, configurable by the user; dimensions are not automatically derived from the robot model. Users must adjust passage widths, footprint radius, and navigation clearance. Planar connectivity does not certify turning feasibility, uneven-terrain traversability, or successful control.
+Current-state world observations expose agent positions/orientations and velocities without obstacle policies, internal decisions or future trajectories. Managed controllers also receive MuJoCo model/data access, so this API is not a security isolation boundary. A general external map contract and broader sensor adapter remain extensions.
 
-Seeds for layout generation, static-object sampling, the standalone Scenic corridor scenario, and random terrain are independent. Holding a layout seed fixed while changing an object seed allows clutter variation within the same layout.
+## Robot/controller examples
 
-## Scenario exchange and execution
+- `simple_robot`: line following or obstacle-aware A* on supported flat layouts.
+- `google_robot`: mobile adaptation with its bundled line follower.
+- `tiago_robot`: laser/sonar DWA with known-map global A*; local hits are treated as stationary between updates.
+- `tiago_predictive_robot`: additional author-supplied term-project tracker/DWA adapted to NavProbe geometry, retaining global A*. Tracks estimate motion from range hits, not privileged obstacle velocities. Constant-velocity forecasts cannot anticipate uncertain stops or bounces. The original controller is retained.
 
-Scenario JSON stores editable settings and concrete object placements; maze settings use schema version 4. MuJoCo XML stores simulator geometry and physical settings, with referenced assets supplied or resolved as needed. An exported environment alone is not an autonomous navigation experiment.
+The predictive adapter does not import the course simulator or its tile-based PRM. See the development checkout's `docs/tiago-predictive.md` for fitting priors and computational limitations. Automatic TIAGo driving requires flat terrain and auto/dwa mode.
 
-Manual save/load and export are independent utilities. Ordinary generated runs transfer configuration to the worker without automatically creating a test-case archive. Users manage any experimental archives themselves.
+## Execution and measurements
 
-Managed experiment ZIPs use `experiment.json`; supported standalone Full ZIP scripts retain their own entry points and execution loops. A separate XML-import option opens an existing scene without automatically attaching a Python navigation controller.
+Headless library sessions advance physics explicitly and expose results. The GUI starts a separate worker and reads live measurement messages; imported standalone scripts retain their own loops and require compatible observation integration to produce framework measurements. Imported Python requires an explicit trust/execution decision and is not sandboxed.
 
-The GUI runs simulation in a separate process. Managed execution initializes the controller, applies commands, advances physics, and cleans up on termination. Playback acceleration changes waiting time, not the physics timestep. Imported Python execution requires explicit trust; validation and a worker process do not constitute a security sandbox.
+Runtime evaluation records collision occurrence and separate contact episodes, goal arrival, simulation arrival time, elapsed simulation time, and robot telemetry. Collision counting is independent of fault: an obstacle striking the robot counts. Sustained contact is not counted once per physics step. Default ground contacts are excluded. A supported robot is identified by its unique articulated root; ambiguous imported models can have unavailable measurements.
 
-[Implemented architecture](Diagrams#09-current-architecture) · [Managed execution lifecycle](Diagrams#10-current-execution)
+Generated open missions use the implemented 0.25 m target-distance convention. Closed layouts and imports without a defined goal have unavailable goal measurements. Arrival time remains unavailable until arrival; collision and arrival outcomes are independent. Reset clears measurements. Session results remain readable after closure.
 
-## Planned monitoring and campaigns
+Runs have **no application-enforced time limit**. Status distinguishes running, closed, interrupted and execution error. The system does not automatically stop solely because the goal is reached. Advanced temporal-logic monitoring is outside scope.
 
-The monitor adapter will receive observations after physics advancement and evaluate properties using simulation time. LoomRV supplies past-time property evaluations; task-level deadline and termination handling will produce pending or inconclusive task statuses where appropriate. Monitoring evaluates the controller under test rather than replacing it or preventing every violation.
+## Limits and future work
 
-A campaign coordinator will schedule supplied inputs, apply limits and continuation policies, and aggregate outcomes. Standalone scripts need an explicit observation interface for monitoring integration. No automatic archival store or historical replay service is planned.
+Campaign orchestration, aggregate comparisons/exports, configurable contact/goal policies, a general external map contract and broader sensor adapters are not claimed as completed. Explicit scenario JSON/XML exports remain available; execution does not automatically create an archive or replay record. Navigation, SLAM and controller success remain the tested controller's responsibility.
 
-[Activity flow](Diagrams#05-generation-and-campaign-activity) · [Conceptual extension interfaces](Diagrams#08-extension-interfaces)
-
-## Python API and controller information
-
-NavProbe supports CLI and GUI access and exposes some existing operations through the public `navprobe` API. Broader API coverage, consistent service-level configuration, and a general map interface remain planned. Importing the library does not start a prompt, GUI, or simulation.
-
-Current geometry access includes floor polygons, reference routes, mission anchors, and static-object records. The proposed general map interface will document bounds, navigable areas, obstacles, units, and coordinate frames; mission start/goal or route information will be supplied separately.
-
-Known-map testing will supply the static map and current dynamic-object observations. Simulated sensor support is a **longer-term extension beyond the December milestone**. It would supply measurements to user-provided controllers and monitor their resulting behaviour. Interpreting sensor readings, mapping, planning, and control remain the supplied controller's responsibility; implementing SLAM or exploration algorithms is outside NavProbe's development scope.
-
-Future observation adapters will restrict controller inputs to permitted state snapshots or sensor measurements, withholding dynamic-agent controllers, private decisions, goals, and future trajectories. This boundary is planned; current managed controllers receive MuJoCo model/data access.
+[Diagrams](Diagrams) · [Testing](Testing) · [Requirements](Requirements)

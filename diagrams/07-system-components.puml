@@ -1,63 +1,28 @@
 @startuml
 skinparam shadowing false
 skinparam monochrome true
-left to right direction
-package "User Interfaces" {
- [CLI]
- [GUI]
-}
-package "Application Services" {
- [Scenario Service] as Scenario
- [Campaign Service] as Campaign
- [Results Service] as Analysis
-}
-package "Generation" {
- [Ground Generator] as Ground
- [Python Layout Registry] as Layout
- [Environment Description] as Environment
- component "Population Provider\n(optional Scenic adapter)" as Population
- [Scenario Validator] as Validator
- [MuJoCo Scene Exporter] as Exporter
-}
-package "Execution" {
- [Simulation Worker] as Worker
- [Controller / Agent Adapters] as Controllers
- [MuJoCo Adapter] as Physics
- [Runtime Monitor Engine] as Monitors
-}
-artifact "User-requested scenario files" as Files
-[CLI] --> Scenario
-[CLI] --> Campaign
-[CLI] --> Analysis
-[GUI] --> Scenario
-[GUI] --> Campaign
-[GUI] --> Analysis
-Scenario --> Ground
-Scenario --> Layout
-Ground --> Environment
-Layout --> Environment
-Population --> Environment : reads fixed geometry
-Scenario --> Population
-Scenario --> Validator
-Scenario --> Exporter
-Validator --> Environment
-Exporter --> Environment
-Scenario --> Files : explicit save / export
-Campaign --> Worker
-Worker --> Controllers
-Worker --> Physics
-Worker --> Monitors
-Worker --> Analysis : status / verdicts
-Campaign --> Analysis : aggregate outcomes
-Analysis --> [CLI] : present results
-Analysis --> [GUI] : present results
-note bottom of Population
-Scenic samples placements and behavior parameters.
-This project uses Python for maze topology.
-Scenic is not restricted to object population.
-end note
-note bottom of Monitors
-Target architecture: dynamic-agent execution,
-monitoring and campaign services are planned.
-end note
+top to bottom direction
+component "Python API" as API
+component CLI
+component GUI
+component "TOML + shared configuration" as Config
+component "Generation + population" as Gen
+component "Execution session / worker" as Exec
+component "Dynamic motion" as Dynamic
+component "Controller adapter" as Controller
+component MuJoCo
+component "Runtime measurements" as Monitor
+API --> Config
+CLI --> Config
+GUI --> Config
+Config --> Gen
+Config --> Exec
+Gen --> Exec
+Exec --> Dynamic
+Exec --> Controller
+Exec --> MuJoCo
+Exec --> Monitor
+Monitor --> GUI
+Monitor --> CLI
+Monitor --> API
 @enduml

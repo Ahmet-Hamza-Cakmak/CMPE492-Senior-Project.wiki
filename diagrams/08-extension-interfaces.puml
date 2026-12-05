@@ -1,59 +1,14 @@
 @startuml
 skinparam shadowing false
 skinparam monochrome true
-hide empty members
-interface LayoutGenerator {
- +generate(settings, rng): LayoutDescription
-}
-class CorridorGenerator
-class LoopGenerator
-class RoomGenerator
-class MazeGenerator
-LayoutGenerator <|.. CorridorGenerator
-LayoutGenerator <|.. LoopGenerator
-LayoutGenerator <|.. RoomGenerator
-LayoutGenerator <|.. MazeGenerator
-class EnvironmentDescription {
- terrain
- wallSegments
- walkableRegions
- connectivity
- semanticRegions
- startAndGoal
-}
-class GenerationContext {
- settings
- stageSeeds
- environment
-}
-interface GenerationStage {
- +apply(context): void
-}
-class GroundStage
-class LayoutStage
-class PopulationStage
-class ValidationStage
-GenerationStage <|.. GroundStage
-GenerationStage <|.. LayoutStage
-GenerationStage <|.. PopulationStage
-GenerationStage <|.. ValidationStage
-LayoutStage --> LayoutGenerator
-GenerationContext *-- EnvironmentDescription
-GenerationStage --> GenerationContext
-interface RuntimeMonitor {
- +reset(specification): void
- +update(observation): VerdictUpdate
- +finalize(reason): Verdict
-}
-class MonitorEngine {
- +update(observation)
- +finalize(reason)
-}
-MonitorEngine o-- "0..*" RuntimeMonitor
-note bottom of RuntimeMonitor
-Task-level deadlines and finalization wrap
-engine outputs to produce task statuses.
-Proposed interfaces describe target design,
-not necessarily current Python class names.
+class "General external map contract\n[future]" as Map
+class "General sensor adapter\n[future]" as Sensor
+class "Campaign coordinator\n[future]" as Campaign
+class "Comparison / aggregate export\n[future]" as Compare
+Map --> Sensor
+Campaign --> Compare
+note bottom of Campaign
+Concepts only; not completed requirements.
+No advanced temporal-monitoring integration is promised.
 end note
 @enduml

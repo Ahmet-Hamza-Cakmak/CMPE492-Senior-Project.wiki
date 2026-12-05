@@ -2,24 +2,14 @@
 skinparam shadowing false
 skinparam monochrome true
 start
-:Read rows, columns, spacing,\npassage width, seed and algorithm;
-:Create four-neighbour cell grid;
-switch (Selected algorithm)
-case (DFS)
- :Grow from newest active cell and\nbacktrack using an explicit stack;
-case (Prim)
- :Sample frontier edges and\nconnect unvisited destination cells;
-case (Growing Tree)
- :Choose newest or random active cell\nusing configured probability;
-endswitch
-:Obtain connected spanning tree;
-:Open configured fraction of\nremaining neighbour connections;
-:BFS from origin cell selects a farthest goal\nand shortest cell-graph reference route;
-:Build shared floor, passages and bounds;
-:Preview, save or build MuJoCo geometry;
+:Read rows, columns, width, cell size and seed;
+:Choose DFS / frontier-edge Prim / Growing Tree;
+:Generate connected cell passages;
+:Add configured extra connections;
+:Derive walls, mission anchors and reference route;
+:Build flat geometry;
+:Apply requested static / dynamic population;
+:Validate selected placement constraints;
+:Preview, export or execute;
 stop
-note right
-Optional Scenic static population follows layout generation.
-Zero extra connections preserves a perfect maze.
-end note
 @enduml

@@ -2,28 +2,17 @@
 skinparam shadowing false
 skinparam monochrome true
 left to right direction
-actor "Test Engineer / Researcher" as Engineer
-rectangle "Robotic Navigation Testing Framework" {
- usecase "Configure environment\nand generation constraints" as Config
- usecase "Select layout algorithm\n(including DFS / Prim / Growing Tree)" as Algorithm
- usecase "Configure objects\nand agent behaviors" as Population
- usecase "Define start and goal" as Mission
- usecase "Generate scenario" as Generate
- usecase "Validate scenario" as Validate
- usecase "Preview scenario" as Preview
- usecase "Save / export scenario" as Save
+actor Researcher
+rectangle NavProbe {
+ usecase "Configure layout / terrain / seeds" as C
+ usecase "Configure static / dynamic population" as P
+ usecase "Infer or override robot footprint" as R
+ usecase "Generate and validate" as G
+ usecase "Preview / explicit save / XML export" as E
 }
-Engineer --> Config
-Engineer --> Algorithm
-Engineer --> Population
-Engineer --> Mission
-Engineer --> Generate
-Engineer --> Preview
-Engineer --> Save
-Generate ..> Validate : <<include>>
-note bottom of Generate
-Maze settings include grid size, spacing,
-passage width, seed and extra connections.
-Optional Scenic population uses the fixed layout.
-end note
+Researcher --> C
+Researcher --> P
+Researcher --> R
+Researcher --> G
+Researcher --> E
 @enduml

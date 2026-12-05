@@ -1,43 +1,24 @@
 @startuml
 skinparam shadowing false
 skinparam monochrome true
-actor "Test Engineer / Automation" as User
-participant "Campaign Service" as Campaign
-participant "Simulation Worker" as Worker
-participant "Controller Adapter" as Controller
-participant "MuJoCo Adapter" as Simulator
-participant "Monitor Adapter + Task Status" as Monitor
-participant "Results Reporter" as Results
-User -> Campaign : execute(supplied inputs, settings)
-Campaign -> Worker : start(scenario, robot, controller, properties)
-Worker -> Simulator : initialize scene and robot
-Worker -> Controller : reset(context)
-Worker -> Monitor : initialize(specifications, simulation clock)
-loop Until termination or cancellation
- Worker -> Simulator : read current state
- Simulator --> Worker : timestamped state
- Worker -> Controller : step(permitted observation)
- Controller --> Worker : actuator commands
- Worker -> Simulator : apply commands and advance physics
- Worker -> Simulator : read resulting state and contacts
- Simulator --> Worker : timestamped state
- Worker -> Monitor : update(observation)
- Monitor --> Worker : verdict updates and violation context
- Worker -> Results : report status and verdicts
+participant "Library / worker" as Run
+participant "Dynamic runtime" as Dynamic
+participant Controller
+participant MuJoCo
+participant RuntimeMonitor
+participant "GUI / CLI / Python consumer" as Results
+Run -> Controller : reset
+Run -> RuntimeMonitor : reset
+loop Simulation steps
+ Run -> Controller : update current observations / commands
+ Run -> Dynamic : advance current obstacle state
+ Run -> MuJoCo : advance physics
+ Run -> RuntimeMonitor : update contacts, goal and telemetry
+ RuntimeMonitor --> Results : timestamped snapshot
 end
-Worker -> Monitor : finalize(termination reason, final time)
-Monitor --> Worker : property outputs and final task statuses
-Worker -> Controller : close()
-Worker --> Campaign : outcome
-Campaign -> Results : aggregate outcomes
-Results --> User : summary and available observations
-opt User explicitly requests result export
- User -> Results : export summary
-end
-note over Campaign, Results
-Execution does not archive scenario/controller inputs.
-Simulation time governs temporal properties.
-Target integration: task deadlines wrap LoomRV outputs.
-Standalone scripts require an observation interface.
+Run -> Results : final retained measurements + status
+note over RuntimeMonitor
+Fixed implemented contact / target conventions.
+No application timeout or temporal-logic engine.
 end note
 @enduml
