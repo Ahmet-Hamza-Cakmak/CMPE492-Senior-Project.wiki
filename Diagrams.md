@@ -1,6 +1,6 @@
 # Diagrams
 
-Updated for the development implementation on 5 December 2026. Sources are editable PlantUML. View 08 is explicitly a future concept; other views describe the implemented workflow at a logical level, not exact class signatures. The legacy activity source filename is retained for stable links; it now shows single-run execution.
+These diagrams describe the current implementation and explicitly marked extensions. Sources are editable PlantUML. View 08 is explicitly a future concept; other views describe the implemented workflow at a logical level, not exact class signatures. The legacy activity source filename is retained for stable links; it now shows single-run execution.
 
 - [Generation use cases](#01-use-cases-generation)
 - [Execution use cases](#02-use-cases-execution)
@@ -57,13 +57,13 @@ Updated for the development implementation on 5 December 2026. Sources are edita
 
 <a id="05-generation-and-campaign-activity"></a>
 
-## Generation and single-run activity
+## Generation and Single-Run Execution
 
-![Generation and single-run activity](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-generation-activity.png)
+![Generation activity](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-generation-activity.png)
 
 [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-generation-activity.png)
 
-![Generation and single-run activity](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-campaign-activity.png)
+![Single-run execution activity](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-campaign-activity.png)
 
 [Full-size image](https://raw.githubusercontent.com/wiki/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project/diagrams/05-campaign-activity.png)
 

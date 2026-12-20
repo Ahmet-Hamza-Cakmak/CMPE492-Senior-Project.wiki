@@ -2,22 +2,41 @@
 skinparam shadowing false
 skinparam monochrome true
 start
-:Read configuration and stage seeds;
-:Derive layout / floor / walls / mission geometry;
-:Infer or override planar robot footprint;
-:Build ground;
-:Build wall structures;
+:Read configuration and seeds;
+:Derive terrain and layout geometry
+(corridors / loops / BSP / mazes);
 if (Static population requested?) then (yes)
- :Sample and validate static boxes;
+ :Sample boxes using Scenic;
+endif
+:Check static geometry, robot footprint
+and configured reachability;
+if (Valid static environment?) then (yes)
+else (no)
+ :Report generation failure;
+ stop
 endif
 if (Dynamic population requested?) then (yes)
- :Sample initial dynamic positions and motion types;
+ :Sample cylinder positions and headings
+using static geometry and Scenic;
+ note right
+ Flat terrain only.
+ Moving obstacles may temporarily block routes.
+ Sampling and final records are validated.
+ end note
 endif
-:Build lighting and assemble scene;
-:Preview, explicit export or execute on request;
+:Construct ground, walls and accepted objects;
+:Make generated scenario available;
+if (User requests save / export?) then (yes)
+ :Write scenario JSON or scene XML;
+endif
+if (Run simulation?) then (yes)
+ :Load robot and controller;
+ :Run physics, robot controller and dynamic policies;
+ :Measure collisions, goal arrival and simulation time;
+ note right
+ Collision and goal outcomes are independent.
+ Goal arrival does not automatically stop execution.
+ end note
+endif
 stop
-note right
-Sampling failures are generation errors.
-Planar checks do not guarantee controller success.
-end note
 @enduml

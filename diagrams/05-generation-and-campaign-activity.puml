@@ -1,27 +1,38 @@
 @startuml 05-generation-activity
+skinparam shadowing false
 skinparam monochrome true
 start
-:Configure layout, seeds and populations;
-:Generate geometry;
-:Sample and validate objects;
+:Read configuration and independent seeds;
+:Validate supported settings and derive layout;
+:Sample optional static and dynamic population
+within bounded sampling budgets;
+:Check static geometry and clearance;
 if (Accepted?) then (yes)
- :Preview / explicit export / run;
+ :Make concrete scenario available;
 else (no)
  :Report generation failure;
+ stop
+endif
+if (User requests save / export?) then (yes)
+ :Write scenario JSON or XML and assets;
 endif
 stop
 @enduml
 @startuml 05-campaign-activity
+skinparam shadowing false
 skinparam monochrome true
 start
-:Caller selects a test configuration;
-:Start managed session;
-:Advance dynamic motion, controller and physics;
-:Collect collision / goal / timing measurements;
-:Stop or close and inspect final status;
+:Prepare one compatible experiment;
+:Initialize robot controller, dynamic motion
+and measurement state;
+while (User / caller continues and no error?) is (yes)
+ :Publish current obstacle observations;
+ :Apply robot commands and dynamic policies;
+ :Advance physics;
+ :Update collision, goal and timing measurements;
+ :Present current per-run values;
+endwhile (no)
+:Retain available measurements and final status;
+:Close controller and release resources;
 stop
-note right
-Current single-run activity.
-General campaign orchestration remains future work.
-end note
 @enduml

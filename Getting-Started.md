@@ -10,7 +10,7 @@ python -m pip install --pre navprobe
 python -m pip install --pre "navprobe[all]"
 ```
 
-The base package supports headless library execution. `gui` and `scenic` are independently selectable extras. For the development features described here, use a checkout containing those changes:
+The base package supports headless library execution. `gui` and `scenic` are independently selectable extras. This wiki follows GitHub `main`; PyPI releases follow their release tags. To use all the features described here, install the current source checkout:
 
 ```bash
 python -m pip install -e ".[all]"
@@ -66,13 +66,13 @@ Open the editor with `navprobe --gui` or `python -m navprobe --gui`. Editing set
 
 ## Examples and detailed reference
 
-In a checkout containing the latest changes:
+The current source checkout includes:
 
 - `examples/experiment.toml`: general starting configuration.
 - `examples/tiago.toml`: original sensor-equipped TIAGo.
 - `examples/tiago-predictive.toml`: additional predictive TIAGo controller.
 - `examples/static-and-dynamic.toml`: combined static/dynamic population.
 
-Consult the checkout's `docs/configuration.md` for the TOML schema and overrides, `docs/scenarios.md` for layout parameters, `docs/api.md` for library access, `docs/monitoring.md` for measurements, and `docs/tiago-predictive.md` for prediction assumptions. These development documents may precede the remote main branch. `navprobe` alone opens an interactive prompt; use `help run` there.
+Consult the checkout's `docs/configuration.md` for the TOML schema and overrides, `docs/scenarios.md` for layout parameters, `docs/api.md` for library access, `docs/monitoring.md` for measurements, and `docs/tiago-predictive.md` for prediction assumptions. These guides are versioned with the implementation on `main`. `navprobe` alone opens an interactive prompt; use `help run` there.
 
 Playback requests such as 2× or 5× are targets. Achieved speed depends on hardware, physics, sensor/controller work and rendering. Playback pacing does not change the physics timestep.

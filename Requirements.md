@@ -1,16 +1,12 @@
 # Requirements
 
-These numbered user/system requirements follow Chapter 5 of the current report. They are target requirements, **not a claim that every item is implemented**. User requirements describe capabilities people need from the software; system requirements describe supporting services/rules.
+These requirements follow Chapter 5 of the final report. Identifiers are independent of chapter numbering: 1 denotes functional requirements and 2 denotes non-functional requirements; the next component distinguishes user and system requirements. User requirements describe capabilities users need; system requirements describe the services and rules that provide them.
 
-## Current scope and implementation status
+## Current Scope and Implementation Status
 
-Implemented: shared library services, CLI/GUI, TOML, generated layouts, static/dynamic populations, robot footprint inference, per-run collision/goal/timing measurements, telemetry and automated tests. Advanced temporal-logic monitoring and LoomRV integration are outside the agreed scope.
+The delivered scope includes shared Python services, CLI/GUI access, TOML configuration, supported layouts, static/dynamic populations, robot-footprint inference, basic runtime measurements, telemetry, and automated tests. Collision and goal conventions are currently fixed and documented. Runs have no built-in simulation-time limit.
 
-Some report targets still exceed the implementation: finite campaigns and aggregate comparisons/exports, configurable contact/goal policies, intentionally blocked-case policies, general map/sensor adapters and timeout references. **Runs currently have no application time limit**, following the decision to remove it. Target text below preserves report IDs for traceability; timeout clauses are not active capabilities. These outstanding targets are retained for report traceability and are not counted as completed milestone features.
-
-Automatic archival, provenance management and historical replay are outside scope. Saving/exporting scenarios is explicit. Broader sensor interfaces remain future work; implementing navigation/SLAM is not the framework's responsibility.
-
-## Numbered requirements
+Items marked **Future extension** and **Evaluation target** are retained for traceability and are not claims about completed capabilities or validation. The framework measures controller outcomes; it does not guarantee successful navigation. Broader temporal-logic monitoring is outside the agreed project scope.
 
 ## 1. Functional Requirements
 
@@ -26,7 +22,7 @@ Automatic archival, provenance management and historical replay are outside scop
 
 - **1.1.1.4** The user shall be able to configure optional static obstacles and dynamic agents, including population size, placement constraints, and supported behavior parameters.
 
-- **1.1.1.5** The user shall be able to select compatible robot starting states, goal regions, and a policy for required reachability or intentional route blockage.
+- **1.1.1.5** **Future extension.** The user shall be able to configure robot starting states, goal regions, and intentionally blocked static test cases. Current generated layouts derive their mission endpoints and provide documented static-placement policies.
 
 - **1.1.1.6** The user shall be able to preview, save, reload, and export a generated environment without starting a robot controller or simulation viewer.
 
@@ -34,9 +30,9 @@ Automatic archival, provenance management and historical replay are outside scop
 
 - **1.1.2.1** The user shall be able to run a supplied environment, robot, and controller; run a supplied robot and controller in a generated environment; or run a built-in scenario with a compatible bundled robot/controller.
 
-- **1.1.2.2** The user shall be able to configure which robot contacts count as collisions, the target region, and the simulation-time limit for reaching it.
+- **1.1.2.2** The user shall be able to configure supported execution settings, including navigation clearance and playback speed, and inspect the documented collision-counting and goal-arrival conventions.
 
-- **1.1.2.3** The user shall be able to configure a finite campaign, including selected cases, controller versions, execution limits, and failure-handling policy.
+- **1.1.2.3** **Future extension.** The user shall be able to configure a finite campaign, including selected cases, controller versions, and a rule for continuing after a failed run.
 
 - **1.1.2.4** The user shall be able to start and cancel executions and inspect their status through the CLI and GUI.
 
@@ -44,7 +40,7 @@ Automatic archival, provenance management and historical replay are outside scop
 
 - **1.1.3.1** The user shall be able to inspect collision occurrence and event counts, goal arrival, arrival time when available, and the reason each run ended.
 
-- **1.1.3.2** The user shall be able to compare controller versions on the same concrete cases and evaluation settings and export per-run and aggregate results.
+- **1.1.3.2** **Future extension.** The user shall be able to compare controller versions on the same concrete cases and export per-run and aggregate results.
 
 #### 1.1.4 Programmatic Use
 
@@ -52,7 +48,7 @@ Automatic archival, provenance management and historical replay are outside scop
 
 - **1.1.4.2** The user shall be able to select a robot/controller and configure and start simulation through the public Python API.
 
-- **1.1.4.3** The user shall be able to obtain documented map information and mission inputs for compatible external planners and controllers.
+- **1.1.4.3** **Future extension.** The user shall be able to obtain map information and mission inputs through a general interface for external planners and controllers. Current generated geometry remains accessible through the existing Python API.
 
 ### 1.2 System Requirements
 
@@ -68,9 +64,9 @@ Automatic archival, provenance management and historical replay are outside scop
 
 - **1.2.1.5** The system shall check parameter ranges, geometry bounds, initial-state compatibility, and the selected clearance/reachability policy before accepting a case.
 
-- **1.2.1.6** The system shall record sample-rejection reasons, enforce a configured generation-attempt limit, and report exhaustion as generation failure.
+- **1.2.1.6** The system shall bound sampling attempts and report invalid inputs, validation failures, or sampling exhaustion as generation errors. Logging a rejection reason for every sampled candidate is a future extension.
 
-- **1.2.1.7** The system shall label intentionally blocked cases according to the selected testing policy instead of interpreting every blocked path as a generator error.
+- **1.2.1.7** **Future extension.** The system shall label intentionally blocked static cases according to a selected testing policy. Current static generation checks connectivity; dynamic blockage is allowed during execution.
 
 #### 1.2.2 Scenario Storage and Export
 
@@ -86,29 +82,29 @@ Automatic archival, provenance management and historical replay are outside scop
 
 - **1.2.3.2** The system shall place moving objects in their configured starting states and run their selected behaviours during simulation.
 
-- **1.2.3.3** The system shall detect relevant robot contacts and report whether any collision occurred and the number of collision events. Sustained contact shall not count as a new event at every physics step. Allowed contacts, such as normal robot-ground contact, shall be excluded according to the evaluation settings.
+- **1.2.3.3** The system shall detect robot contacts and report collision occurrence and event count using documented grouping rules. Sustained contact shall not count as a new event at every physics step. Internal robot contacts and supporting terrain shall be excluded under the documented fixed conventions.
 
-- **1.2.3.4** The system shall detect the first entry of the selected robot position into the configured target region and report the elapsed simulation time from the start of the run. If the target is not reached, arrival time shall be unavailable and the result shall distinguish timeout, cancellation, and execution error.
+- **1.2.3.4** When a generated mission goal is available, the system shall record the first entry of the robot root into its 0.25 m planar acceptance region and the elapsed simulation time. Arrival time shall be unavailable before arrival, and goal measurements shall be unavailable when no mission is defined. Arrival shall not automatically stop execution.
 
 - **1.2.3.5** The system shall report collision occurrence, collision count, goal-arrival status, arrival time when available, and termination reason for each evaluated run. Runtime evaluation of a standalone Full ZIP script shall require an interface supplying the necessary contact, position, and simulation-time observations; launching the script alone shall not imply that these measurements are available.
 
-- **1.2.3.6** The system shall give the robot controller information according to the selected mode. Known-map mode shall provide the static map and current moving-object states. A future sensor-based mode shall provide simulated sensor readings with timestamps, leaving their interpretation and navigation decisions to the supplied controller. Neither mode shall reveal moving objects' controllers, internal decision-making state, goals, or future paths.
+- **1.2.3.6** The system shall supply managed controllers with available generated-map information and timestamped current moving-object states. Observation records shall exclude obstacle motion policies, private decision state, and future trajectories. A sensor-limited observation mode is a future extension; navigation decisions remain the supplied controller's responsibility.
 
 - **1.2.3.7** For the future sensor extension, the system shall allow a simulated distance sensor to be added through a defined interface. Its documentation shall explain how far and in which directions it can detect objects, how often readings are produced, and how objects block its view. The simulator shall retain the complete environment for physics and evaluation even when the robot controller receives only sensor readings.
 
-#### 1.2.4 Campaigns and Shared Interfaces
+#### 1.2.4 Execution Results and Shared Interfaces
 
-- **1.2.4.1** For each test run, the system shall apply the configured execution limits, allow cancellation, and follow the selected rule for stopping or continuing the remaining tests after a failure.
+- **1.2.4.1** The system shall allow the user or calling application to stop a managed run and shall perform controller and resource cleanup when execution closes, is interrupted, or fails.
 
-- **1.2.4.2** The system shall distinguish generation failure, software or simulation error, cancellation, timeout, goal arrival, and observed collisions. A run may reach its goal and also have collisions; these outcomes shall be reported separately.
+- **1.2.4.2** The system shall distinguish generation failure, execution errors, normal closure, interruption, goal arrival, and collisions. A run may reach its goal and also have collisions; these outcomes shall be reported separately.
 
-- **1.2.4.3** The system shall combine the results of a group of tests into a summary and allow users to export that summary and its evaluation settings. This shall not automatically save copies of the tested scenarios or controllers.
+- **1.2.4.3** **Future extension.** The system shall combine a group of test results into a summary and allow its export without automatically archiving scenarios or controllers.
 
 - **1.2.4.4** The CLI and GUI shall use the same underlying code to generate scenarios, run tests, and report results. Other programs shall be able to run CLI commands without answering interactive prompts.
 
 - **1.2.4.5** Operations available through the CLI shall also be available as documented Python function calls. These calls, the CLI, and the GUI shall use shared underlying services.
 
-- **1.2.4.6** The system shall make generated map information available through a documented Python interface, including map boundaries, navigable areas, static obstacles, and the meaning of coordinates. Starting points, goals, or a reference route shall be supplied separately as information about the robot's task.
+- **1.2.4.6** **Future extension.** A general map interface shall expose boundaries, navigable areas, obstacles, and coordinate conventions independently of internal scenario types, with mission inputs supplied separately.
 
 - **1.2.4.7** Library functions shall return documented Python values. When an operation fails, they shall raise exceptions that the calling program can catch, without requiring it to read terminal messages or causing its Python process to exit.
 
@@ -166,15 +162,15 @@ Automatic archival, provenance management and historical replay are outside scop
 
 - **2.2.4.1** Evaluation results shall use consistent field names, count definitions, and units for simulation time across CLI, GUI, and Python access. The result contents are specified in requirement 1.2.3.5.
 
-- **2.2.4.2** Performance evaluation shall report simulation throughput and the overhead of collecting collision, goal, and timing measurements under a documented workload, including hardware, scene configuration, physics step size, and rendering settings.
+- **2.2.4.2** **Evaluation target.** Performance studies shall report simulation throughput and monitoring overhead under a documented workload, including hardware, scene configuration, physics timestep, and rendering settings. A full overhead benchmark is not part of the current verification evidence.
 
-- **2.2.4.3** For the same sequence of simulator observations, changing viewer playback pacing shall not change collision counts, goal-arrival status, or arrival time. Arrival time and timeout limits shall use simulation time rather than wall-clock time.
+- **2.2.4.3** For the same sequence of simulator observations, changing viewer playback pacing shall not change collision counts, goal-arrival status, or arrival time. Elapsed and arrival times shall use simulation time rather than wall-clock time.
 
-## Implemented measurement examples
+## Implemented Measurement Examples
 
-- Collision occurrence and separate contact-event count.
-- Goal arrival and simulation arrival time; unavailable arrival time when not reached.
+- Collision occurrence and separate contact-event counts.
+- Goal arrival and first-arrival time in simulation seconds, where a mission goal exists.
 - Elapsed simulation time and execution status.
-- Robot position, yaw, planar speed and acceleration telemetry.
+- Robot and moving-obstacle position, yaw, planar speed, and acceleration.
 
-These examples evaluate behaviour; they do not prevent collisions or guarantee eventual arrival. Current contact exclusions, fixed target convention and unavailable-data cases are documented in [Design](Design). Verification is covered in report Chapter 7 and [Testing](Testing).
+Collision and arrival outcomes are independent. Unavailable mission or robot information produces unavailable measurements where appropriate. Measurements do not prevent collisions or guarantee eventual arrival. See [Design](Design) for fixed conventions and [Testing](Testing) for verification evidence and limitations.

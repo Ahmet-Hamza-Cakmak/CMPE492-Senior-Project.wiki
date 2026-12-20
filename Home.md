@@ -27,4 +27,4 @@ The purpose is to **test robot behaviour, including collisions and failure to ar
 
 [Source code](https://github.com/Ahmet-Hamza-Cakmak/CMPE492-Senior-Project) · [PyPI](https://pypi.org/project/navprobe/)
 
-Updated for the development checkout on **5 December 2026**. Recent work on the `testing` branch, including the predictive TIAGo example, may not yet be committed/published. Wiki availability does not imply a matching PyPI release. Automatic test-case archives, provenance stores and historical replay are outside scope.
+This wiki describes the implementation on GitHub `main`, including the predictive TIAGo example. PyPI releases contain the code from their release tags and may lag behind `main`; use the source-installation instructions in [Getting Started](Getting-Started) for the latest features. Automatic test-case archives, provenance stores and historical replay are outside scope. NavProbe can serve as the core of a larger testing application, with its own automation or analysis built around the public API.
